@@ -9,7 +9,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/codeql.yml"
 CHECKOUT_SHA = "3d3c42e5aac5ba805825da76410c181273ba90b1"
-CODEQL_SHA = "33d7b85da1a04171e211befe2c739303b9a4c066"
+CODEQL_SHA = "915412ff23e8b7659517e607487dbeae018f2934"
 EXPECTED_WORKFLOW = f"""name: CodeQL
 
 on:
@@ -43,12 +43,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@{CODEQL_SHA} # v4.39.3
+        uses: github/codeql-action/init@{CODEQL_SHA} # v4.39.5
         with:
           languages: javascript-typescript
           queries: security-extended
       - name: Analyze
-        uses: github/codeql-action/analyze@{CODEQL_SHA} # v4.39.3
+        uses: github/codeql-action/analyze@{CODEQL_SHA} # v4.39.5
 """
 
 
